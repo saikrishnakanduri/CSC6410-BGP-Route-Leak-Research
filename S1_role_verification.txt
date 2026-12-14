@@ -1,0 +1,35 @@
+BGP neighbor is fd00:6410:1::11, remote AS 65011, local AS 65015, external link
+  Local Role: customer
+  Remote Role: provider
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::12, remote AS 65012, local AS 65015, external link
+  Local Role: customer
+  Remote Role: provider
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::13, remote AS 65013, local AS 65015, external link
+  Local Role: peer
+  Remote Role: peer
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::14, remote AS 65014, local AS 65015, external link
+  Local Role: peer
+  Remote Role: peer
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::16, remote AS 65016, local AS 65015, external link
+  Local Role: provider
+  Remote Role: customer
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::17, remote AS 65017, local AS 65015, external link
+  Local Role: provider
+  Remote Role: customer
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.
+BGP neighbor is fd00:6410:1::18, remote AS 65018, local AS 65015, external link
+  Local Role: provider
+  Remote Role: customer
+  BGP state = Established, up for 00:00:09
+  External BGP neighbor may be up to 1 hops away.

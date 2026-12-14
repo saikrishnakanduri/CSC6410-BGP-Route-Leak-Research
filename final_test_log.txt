@@ -1,0 +1,91 @@
+Sun Dec 13 19:51:08 CST 2026
+===== LIVE OTC TEST =====
+===== Router p2 =====
+ *>  fd00:6410:12::1/128
+ *>  fd00:6410:16::1/128
+ *>  fd00:6410:17::1/128
+ *>  fd00:6410:18::1/128
+Displayed 4 routes and 4 total paths
+===== Router r2 =====
+ *>  fd00:6410:14::1/128
+ *>  fd00:6410:16::1/128
+ *>  fd00:6410:17::1/128
+ *>  fd00:6410:18::1/128
+Displayed 4 routes and 4 total paths
+===== Router c1 =====
+ *>  fd00:6410:11::1/128
+ *>  fd00:6410:12::1/128
+ *>  fd00:6410:13::1/128
+ *>  fd00:6410:14::1/128
+ *>  fd00:6410:16::1/128
+ *>  fd00:6410:17::1/128
+ *>  fd00:6410:18::1/128
+Displayed 7 routes and 7 total paths
+===== IPV6 REACHABILITY =====
+Router p2 to AS65016
+PING fd00:6410:16::1 (fd00:6410:16::1) from fd00:6410:12::1: 56 data bytes
+64 bytes from fd00:6410:16::1: seq=0 ttl=63 time=0.932 ms
+64 bytes from fd00:6410:16::1: seq=1 ttl=63 time=0.147 ms
+64 bytes from fd00:6410:16::1: seq=2 ttl=63 time=0.163 ms
+
+--- fd00:6410:16::1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.147/0.414/0.932 ms
+Router r2 to AS65018
+PING fd00:6410:18::1 (fd00:6410:18::1) from fd00:6410:14::1: 56 data bytes
+64 bytes from fd00:6410:18::1: seq=0 ttl=63 time=0.584 ms
+64 bytes from fd00:6410:18::1: seq=1 ttl=63 time=0.252 ms
+64 bytes from fd00:6410:18::1: seq=2 ttl=63 time=0.316 ms
+
+--- fd00:6410:18::1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.252/0.384/0.584 ms
+Router c1 to AS65011
+PING fd00:6410:11::1 (fd00:6410:11::1) from fd00:6410:16::1: 56 data bytes
+64 bytes from fd00:6410:11::1: seq=0 ttl=63 time=0.463 ms
+64 bytes from fd00:6410:11::1: seq=1 ttl=63 time=0.259 ms
+64 bytes from fd00:6410:11::1: seq=2 ttl=63 time=0.213 ms
+
+--- fd00:6410:11::1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.213/0.311/0.463 ms
+===== SAVE ROUTER CONFIGURATIONS =====
+===== ASPA OFFLINE MODEL =====
+SIMULATED RESULTS ONLY
+Scenario | Leaks | Valid | Rejected
+Complete | S0 | 6 | 6 | 0
+Complete | S1 | 0 | 6 | 0
+Complete | S2 | 0 | 6 | 0
+Complete | S3 | 0 | 6 | 0
+Missing backup provider | S0 | 6 | 6 | 0
+Missing backup provider | S1 | 0 | 6 | 0
+Missing backup provider | S2 | 0 | 4 | 2
+Missing backup provider | S3 | 0 | 4 | 2
+Sun Dec 13 19:51:17 CST 2026
+===== TEST FILES =====
+configs:
+total 32K
+-rw-r--r-- 1 krish krish  716 Dec 13 19:51 c1.txt
+-rw-r--r-- 1 krish krish  716 Dec 13 19:51 c2.txt
+-rw-r--r-- 1 krish krish  716 Dec 13 19:51 c3.txt
+-rw-r--r-- 1 krish krish 2.6K Dec 13 19:51 leaker.txt
+-rw-r--r-- 1 krish krish  716 Dec 13 19:51 p1.txt
+-rw-r--r-- 1 krish krish  716 Dec 13 19:51 p2.txt
+-rw-r--r-- 1 krish krish  712 Dec 13 19:51 r1.txt
+-rw-r--r-- 1 krish krish  712 Dec 13 19:51 r2.txt
+
+results:
+total 56K
+-rw-r--r-- 1 krish krish  702 Dec 13 19:43 S0_unprotected_leak.txt
+-rw-r--r-- 1 krish krish 1.7K Dec 13 19:51 S1_c1_full.txt
+-rw-r--r-- 1 krish krish 1.2K Dec 13 19:51 S1_p2_full.txt
+-rw-r--r-- 1 krish krish 1.2K Dec 13 19:51 S1_r2_full.txt
+-rw-r--r-- 1 krish krish 1.5K Dec 13 19:47 S1_role_verification.txt
+-rw-r--r-- 1 krish krish  296 Dec 13 19:51 aspa_model.csv
+-rw-r--r-- 1 krish krish  327 Dec 13 19:51 aspa_summary.txt
+-rw-r--r-- 1 krish krish  552 Dec 13 19:41 baseline_summary.txt
+-rw-r--r-- 1 krish krish 2.3K Dec 13 19:51 final_test_log.txt
+-rw-r--r-- 1 krish krish 1023 Dec 13 19:31 initial_bgp_sessions.txt
+-rw-r--r-- 1 krish krish 4.1K Dec 13 19:40 normal_baseline.txt
+-rw-r--r-- 1 krish krish 1.5K Dec 13 19:39 normal_routing.txt
+-rw-r--r-- 1 krish krish 1.3K Dec 13 19:51 reachability.txt

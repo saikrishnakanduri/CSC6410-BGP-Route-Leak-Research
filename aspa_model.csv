@@ -1,0 +1,9 @@
+Provider condition,Scenario,Leaks accepted,Legitimate accepted,Legitimate rejected
+Complete,S0,6,6,0
+Complete,S1,0,6,0
+Complete,S2,0,6,0
+Complete,S3,0,6,0
+Missing backup provider,S0,6,6,0
+Missing backup provider,S1,0,6,0
+Missing backup provider,S2,0,4,2
+Missing backup provider,S3,0,4,2

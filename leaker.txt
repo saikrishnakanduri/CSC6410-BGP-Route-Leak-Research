@@ -1,0 +1,73 @@
+% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.
+Configuration file[/etc/frr/frr.conf] processing failure: 11
+Building configuration...
+
+Current configuration:
+!
+frr version 10.7.1_git
+frr defaults traditional
+hostname leaker
+domainname localdomain
+!
+ipv6 prefix-list CUSTOMER-ONLY seq 10 permit fd00:6410:16::1/128
+ipv6 prefix-list CUSTOMER-ONLY seq 20 permit fd00:6410:17::1/128
+ipv6 prefix-list CUSTOMER-ONLY seq 30 permit fd00:6410:18::1/128
+!
+route-map CUSTOMER-EXPORT permit 10
+ match ipv6 address prefix-list CUSTOMER-ONLY
+exit
+!
+route-map LAB-PERMIT permit 10
+exit
+!
+router bgp 65015
+ bgp router-id 10.0.0.15
+ no bgp default ipv4-unicast
+ neighbor fd00:6410:1::11 remote-as 65011
+ neighbor fd00:6410:1::11 local-role customer
+ neighbor fd00:6410:1::12 remote-as 65012
+ neighbor fd00:6410:1::12 local-role customer
+ neighbor fd00:6410:1::13 remote-as 65013
+ neighbor fd00:6410:1::13 local-role peer
+ neighbor fd00:6410:1::14 remote-as 65014
+ neighbor fd00:6410:1::14 local-role peer
+ neighbor fd00:6410:1::16 remote-as 65016
+ neighbor fd00:6410:1::16 local-role provider
+ neighbor fd00:6410:1::17 remote-as 65017
+ neighbor fd00:6410:1::17 local-role provider
+ neighbor fd00:6410:1::18 remote-as 65018
+ neighbor fd00:6410:1::18 local-role provider
+ !
+ address-family ipv6 unicast
+  neighbor fd00:6410:1::11 activate
+  neighbor fd00:6410:1::11 next-hop-self
+  neighbor fd00:6410:1::11 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::11 route-map CUSTOMER-EXPORT out
+  neighbor fd00:6410:1::12 activate
+  neighbor fd00:6410:1::12 next-hop-self
+  neighbor fd00:6410:1::12 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::12 route-map LAB-PERMIT out
+  neighbor fd00:6410:1::13 activate
+  neighbor fd00:6410:1::13 next-hop-self
+  neighbor fd00:6410:1::13 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::13 route-map CUSTOMER-EXPORT out
+  neighbor fd00:6410:1::14 activate
+  neighbor fd00:6410:1::14 next-hop-self
+  neighbor fd00:6410:1::14 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::14 route-map LAB-PERMIT out
+  neighbor fd00:6410:1::16 activate
+  neighbor fd00:6410:1::16 next-hop-self
+  neighbor fd00:6410:1::16 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::16 route-map LAB-PERMIT out
+  neighbor fd00:6410:1::17 activate
+  neighbor fd00:6410:1::17 next-hop-self
+  neighbor fd00:6410:1::17 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::17 route-map LAB-PERMIT out
+  neighbor fd00:6410:1::18 activate
+  neighbor fd00:6410:1::18 next-hop-self
+  neighbor fd00:6410:1::18 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::18 route-map LAB-PERMIT out
+ exit-address-family
+exit
+!
+end

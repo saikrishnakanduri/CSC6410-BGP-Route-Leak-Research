@@ -1,0 +1,29 @@
+% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.
+Configuration file[/etc/frr/frr.conf] processing failure: 11
+Building configuration...
+
+Current configuration:
+!
+frr version 10.7.1_git
+frr defaults traditional
+hostname r2
+domainname localdomain
+!
+route-map LAB-PERMIT permit 10
+exit
+!
+router bgp 65014
+ bgp router-id 10.0.0.14
+ no bgp default ipv4-unicast
+ neighbor fd00:6410:1::15 remote-as 65015
+ neighbor fd00:6410:1::15 local-role peer
+ !
+ address-family ipv6 unicast
+  network fd00:6410:14::1/128
+  neighbor fd00:6410:1::15 activate
+  neighbor fd00:6410:1::15 route-map LAB-PERMIT in
+  neighbor fd00:6410:1::15 route-map LAB-PERMIT out
+ exit-address-family
+exit
+!
+end
